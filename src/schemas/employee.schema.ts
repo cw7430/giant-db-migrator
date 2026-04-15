@@ -144,17 +144,4 @@ export const employeeProfile = employeeSchema.table(
   ],
 );
 
-export const employeeSerial = employeeSchema.table(
-  'serial',
-  {
-    employeeSerialId: bigint('id', { mode: 'bigint' })
-      .notNull()
-      .generatedByDefaultAsIdentity(),
-    employeeSerialName: varchar('serial_name', { length: 255 }).notNull(),
-    employeeSerialValue: varchar('serial_value', { length: 255 }).notNull(),
-  },
-  (table) => [
-    primaryKey({ name: 'pk_serial', columns: [table.employeeSerialId] }),
-    unique('uq_serial_name').on(table.employeeSerialName),
-  ],
-);
+export const employeeCodeSeq = employeeSchema.sequence('employee_code_seq');
